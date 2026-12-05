@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CineMarket · Votre studio. Vos blockbusters.</title>
-<meta name="description" content="CineMarket, le jeu de gestion de studio de cinéma sur iPhone : choisissez un scénario, tournez en temps réel, découvrez votre box-office, montez en ligue.">
+<title>CineMarket · Ton studio. Tes blockbusters.</title>
+<meta name="description" content="CineMarket, le jeu de gestion de studio de cinéma sur iPhone : choisis un scénario, tourne en temps réel, découvre ton box-office, monte en ligue.">
 <!-- Aperçu du lien dans Messages, WhatsApp, Discord… Le titre et la description sont ceux de la page ;
      l'image (1200 × 630) reste à rendre depuis l'app (docs/og.png) : tant qu'elle n'existe pas, la balise
      reste commentée — une image cassée fait un aperçu vide, pas d'image fait un aperçu texte. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CineMarket">
-<meta property="og:title" content="CineMarket · Votre studio. Vos blockbusters.">
-<meta property="og:description" content="Le jeu de gestion de studio de cinéma sur iPhone : choisissez un scénario, tournez en temps réel, découvrez votre box-office, montez en ligue.">
+<meta property="og:title" content="CineMarket · Ton studio. Tes blockbusters.">
+<meta property="og:description" content="Le jeu de gestion de studio de cinéma sur iPhone : choisis un scénario, tourne en temps réel, découvre ton box-office, monte en ligue.">
 <meta property="og:url" content="https://williandua.github.io/cinemarket-web/">
 <meta property="og:locale" content="fr_FR">
 <!-- <meta property="og:image" content="https://williandua.github.io/cinemarket-web/og.png"> -->
@@ -46,25 +46,25 @@
 <body>
 <main>
   <h1>CineMarket</h1>
-  <p class="tag">Votre studio. Vos blockbusters.</p>
+  <p class="tag">Ton studio. Tes blockbusters.</p>
 
   <section id="invite" class="win hidden">
     <div class="bar">Mécénat</div>
     <div class="body">
-      <p id="invite-lead">Un studio vous propose son mécénat. Votre code :</p>
+      <p id="invite-lead">Un studio te propose son mécénat. Ton code :</p>
       <div class="code" id="code"></div>
       <p id="challenge" class="hidden"></p>
       <button class="btn ghost" id="copy" type="button">Copier le code</button>
       <a class="btn" id="open" href="#">Ouvrir dans CineMarket</a>
-      <p>Pas encore l'app ? Copiez ce code, installez CineMarket, créez votre studio, puis saisissez-le à la fondation ou dans <strong>Studio › Mécénat</strong> (dans les 14 jours).</p>
-      <p>Le nom de son studio signera le générique de votre premier film. Vous gagnez <strong>3 crédits chacun</strong> à la signature, puis <strong>12 crédits chacun</strong> à votre troisième film.</p>
+      <p>Pas encore l'app ? Copie ce code, installe CineMarket, crée ton studio, puis saisis-le à la fondation ou dans <strong>Studio › Mécénat</strong> (dans les 14 jours).</p>
+      <p>Le nom de son studio signera le générique de ton premier film. Vous gagnez <strong>3 crédits chacun</strong> à la signature, puis <strong>12 crédits chacun</strong> à ton troisième film.</p>
     </div>
   </section>
 
   <section class="win">
     <div class="bar">Le jeu</div>
     <div class="body">
-      <p>Fondez votre studio, choisissez vos scénarios, signez des talents, sortez vos films en temps réel et découvrez leur box-office. Chaque semaine, une ligue de vingt-quatre studios ; toutes les six semaines, une saison. Une Bourse du cinéma pour investir dans les films du monde, un album d'objets à compléter, des rangs d'Indépendant à Immortel.</p>
+      <p>Fonde ton studio, choisis tes scénarios, signe des talents, sors tes films en temps réel et découvre leur box-office. Chaque semaine, une ligue de vingt-quatre studios ; toutes les six semaines, une saison. Une Bourse du cinéma pour investir dans les films du monde, un album d'objets à compléter, des rangs d'Indépendant à Immortel.</p>
       <ul>
         <li>Tournages en temps réel, avec les décisions d'une vraie production</li>
         <li>Bourse du cinéma : actions, dividendes, pronostics</li>
@@ -96,14 +96,14 @@
     var m = /[?&]invite=([A-Za-z0-9]{4,8})/.exec(location.search);
     if (!m) return;
     var code = m[1].toUpperCase();
-    // « X vous invite » : le nom du studio arrive encodé dans la requête (&s=). Il est écrit en TEXTE,
+    // « X t'invite » : le nom du studio arrive encodé dans la requête (&s=). Il est écrit en TEXTE,
     // jamais injecté en HTML — un nom de studio est écrit par un joueur.
     var s = /[?&]s=([^&]+)/.exec(location.search);
     if (s) {
       var name = '';
       try { name = decodeURIComponent(s[1].replace(/\+/g, ' ')); } catch (e) { name = ''; }
       name = name.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 40);
-      if (name) document.getElementById('invite-lead').textContent = '« ' + name + ' » vous propose son mécénat. Votre code :';
+      if (name) document.getElementById('invite-lead').textContent = '« ' + name + ' » te propose son mécénat. Ton code :';
     }
     document.getElementById('code').textContent = code;
     // Le lien défi (30/11) : « Fais mieux que Film X ». Le film (&f=) et ses recettes (&r=, en dollars)
