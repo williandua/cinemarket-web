@@ -53,6 +53,7 @@
     <div class="body">
       <p id="invite-lead">Un studio vous propose son mécénat. Votre code :</p>
       <div class="code" id="code"></div>
+      <p id="challenge" class="hidden"></p>
       <button class="btn ghost" id="copy" type="button">Copier le code</button>
       <a class="btn" id="open" href="#">Ouvrir dans CineMarket</a>
       <p>Pas encore l'app ? Copiez ce code, installez CineMarket, créez votre studio, puis saisissez-le à la fondation ou dans <strong>Studio › Mécénat</strong> (dans les 14 jours).</p>
@@ -105,7 +106,28 @@
       if (name) document.getElementById('invite-lead').textContent = '« ' + name + ' » vous propose son mécénat. Votre code :';
     }
     document.getElementById('code').textContent = code;
-    document.getElementById('open').href = 'cinemarket://invite/' + code;
+    // Le lien défi (30/11) : « Fais mieux que Film X ». Le film (&f=) et ses recettes (&r=, en dollars)
+    // sont écrits en TEXTE et recopiés tels quels sur le bouton « Ouvrir » : l'app les relit
+    // (`ChallengeLink`) et pose le défi dans le Studio de l'ami.
+    var open = 'cinemarket://invite/' + code;
+    var f = /[?&]f=([^&]+)/.exec(location.search);
+    var r = /[?&]r=([0-9]{1,13})(?:&|$)/.exec(location.search);
+    if (f && r) {
+      var film = '';
+      try { film = decodeURIComponent(f[1].replace(/\+/g, ' ')); } catch (e) { film = ''; }
+      film = film.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 60);
+      var revenue = parseInt(r[1], 10);
+      if (film && revenue > 0) {
+        var amount = revenue >= 1e9 ? (revenue / 1e9).toFixed(1).replace('.', ',') + ' Md$'
+                   : (revenue / 1e6).toFixed(1).replace('.', ',') + ' M$';
+        var line = document.getElementById('challenge');
+        line.textContent = 'Le défi : faire mieux que « ' + film + ' », ' + amount + ' au box-office.';
+        line.classList.remove('hidden');
+        open += '?f=' + encodeURIComponent(film) + '&r=' + revenue;
+        if (name) open += '&s=' + encodeURIComponent(name);
+      }
+    }
+    document.getElementById('open').href = open;
     document.getElementById('invite').classList.remove('hidden');
     // Le lien « Ouvrir » ne sert à rien tant que l'app n'est pas installée : le code doit survivre à l'installation.
     var copy = document.getElementById('copy');
